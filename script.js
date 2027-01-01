@@ -88,8 +88,9 @@
   }
 
   /* ---------- FAQ accordion ----------
-     Desktop (hover-capable): hovering an item opens its answer,
-     leaving closes it again unless it was pinned by a click.
+     Desktop (hover-capable): hovering an item opens its answer and it
+     stays expanded when the cursor moves away — it only collapses when
+     a different item is hovered/focused/opened (one open at a time).
      Click / tap toggles and pins. Keyboard focus opens too. */
   var faqItems = document.querySelectorAll(".faq-item");
   var hoverCapable = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
@@ -115,10 +116,9 @@
     var button = item.querySelector(".faq-question");
 
     if (hoverCapable) {
+      // No mouseleave handler on purpose: the answer stays expanded
+      // after the cursor moves away, until another item opens.
       item.addEventListener("mouseenter", function () { openFaq(item); });
-      item.addEventListener("mouseleave", function () {
-        if (!item.hasAttribute("data-pinned")) closeFaq(item);
-      });
     }
 
     button.addEventListener("click", function () {
