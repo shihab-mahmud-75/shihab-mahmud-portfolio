@@ -403,47 +403,55 @@ p { margin: 0; }
    rings with dots around it, floating glass cards on top. */
 .orbit-wrap {
   position: relative;
-  aspect-ratio: 1 / 1.04;
+  aspect-ratio: 1 / 1;
 }
 
+/* Outer dashed orbit: clearly visible against the dark plum,
+   extending well beyond the arch frame on every side. */
 .orbit-ring {
   position: absolute;
-  inset: 1% 3%;
-  border: 1.5px dashed rgba(183, 156, 255, 0.4);
+  inset: 0.5%;
+  z-index: 1;
+  border: 2.5px dashed rgba(205, 184, 255, 0.95);
   border-radius: 50%;
-  animation: orbit-spin 46s linear infinite;
+  filter: drop-shadow(0 0 6px rgba(139, 92, 246, 0.75));
+  animation: orbit-spin 30s linear infinite;
   pointer-events: none;
 }
 
+/* Inner counter-rotating dashed ring in pink. */
 .orbit-ring-inner {
-  inset: 11% 13%;
-  border-style: solid;
-  border-color: rgba(183, 156, 255, 0.14);
-  animation: orbit-spin-rev 64s linear infinite;
+  inset: 9%;
+  z-index: 1;
+  border: 2px dashed rgba(236, 72, 153, 0.55);
+  filter: drop-shadow(0 0 5px rgba(236, 72, 153, 0.55));
+  animation: orbit-spin-rev 44s linear infinite;
 }
 
 .orbit-dot {
   position: absolute;
-  width: 11px; height: 11px;
+  width: 15px; height: 15px;
+  border: 2px solid rgba(255, 255, 255, 0.9);
   border-radius: 50%;
 }
-.dot-violet { top: -6px; left: 50%; margin-left: -5px; background: var(--violet); box-shadow: 0 0 14px rgba(139, 92, 246, 0.9); }
-.dot-pink { top: 50%; right: -6px; margin-top: -5px; background: var(--pink); box-shadow: 0 0 14px rgba(236, 72, 153, 0.9); }
-.dot-coral { bottom: -6px; left: 50%; margin-left: -5px; background: var(--coral); box-shadow: 0 0 14px rgba(255, 107, 74, 0.9); }
-.dot-lavender { top: 50%; left: -6px; margin-top: -5px; background: var(--lavender); box-shadow: 0 0 14px rgba(183, 156, 255, 0.9); }
+.dot-violet { top: -9px; left: 50%; margin-left: -8px; background: var(--violet); box-shadow: 0 0 18px 4px rgba(139, 92, 246, 0.95); }
+.dot-pink { top: 50%; right: -9px; margin-top: -8px; background: var(--pink); box-shadow: 0 0 18px 4px rgba(236, 72, 153, 0.95); }
+.dot-coral { bottom: -9px; left: 50%; margin-left: -8px; background: var(--coral); box-shadow: 0 0 18px 4px rgba(255, 107, 74, 0.95); }
+.dot-lavender { top: 50%; left: -9px; margin-top: -8px; background: var(--lavender); box-shadow: 0 0 18px 4px rgba(183, 156, 255, 0.95); }
 
 @keyframes orbit-spin { to { transform: rotate(360deg); } }
 @keyframes orbit-spin-rev { to { transform: rotate(-360deg); } }
 
 .orbit-centre {
   position: absolute;
+  z-index: 2;
   top: 50%; left: 50%;
-  width: 57%;
+  width: 56%;
   transform: translate(-50%, -50%);
 }
 
 .orbit-card {
-  z-index: 2;
+  z-index: 3;
   animation: orbit-float 6s ease-in-out infinite;
 }
 .orbit-card svg { width: 20px; height: 20px; color: var(--lavender); flex: none; }
