@@ -456,8 +456,11 @@ p { margin: 0; }
 }
 .orbit-card svg { width: 20px; height: 20px; color: var(--lavender); flex: none; }
 
-.card-role { top: 4%; left: 0; animation-delay: 0s; }
-.card-agency { bottom: 3%; right: 1%; animation-delay: -4.5s; color: var(--cream); text-decoration: none; }
+/* Cards sit at the four corners of the orbit, clear of the photo
+   circle (67% wide, centred): top row and bottom row share one
+   alignment line each, so the composition reads as organised. */
+.card-role { top: 0; left: 0; animation-delay: 0s; }
+.card-agency { bottom: 0; right: 0; animation-delay: -4.5s; color: var(--cream); text-decoration: none; }
 .card-agency:hover { border-color: var(--lavender); }
 
 @keyframes orbit-float {
@@ -520,7 +523,7 @@ p { margin: 0; }
 }
 
 .badge-available {
-  top: 15%;
+  top: 0;
   right: 0;
   border-radius: 999px;
   white-space: nowrap;
@@ -537,7 +540,7 @@ p { margin: 0; }
 
 .badge-qualities {
   left: 0;
-  bottom: 13%;
+  bottom: 0;
   animation-delay: -3s;
 }
 
@@ -1053,10 +1056,10 @@ p { margin: 0; }
   .hero-actions .btn, .contact-actions .btn { width: 100%; justify-content: center; }
   .orbit-card { font-size: 0.72rem; padding: 8px 11px; gap: 7px; border-radius: 12px; }
   .orbit-card svg { width: 16px; height: 16px; }
-  .badge-available { top: 13%; right: 0; border-radius: 999px; }
-  .badge-qualities { left: 0; bottom: 12%; }
-  .card-role { top: 2%; left: 0; }
-  .card-agency { bottom: 1%; right: 0; }
+  .badge-available { top: 0; right: 0; border-radius: 999px; }
+  .badge-qualities { left: 0; bottom: 0; }
+  .card-role { top: 0; left: 0; }
+  .card-agency { bottom: 0; right: 0; }
   .orbit-centre { width: 65%; }
   .footer-inner { justify-content: center; text-align: center; }
   .footer-centre { order: 3; width: 100%; }
