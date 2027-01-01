@@ -873,7 +873,7 @@ p { margin: 0; }
   border-radius: 20px;
   background: var(--panel);
   overflow: hidden;
-  transition: border-color 0.3s ease, background 0.3s ease, box-shadow 0.3s ease;
+  transition: border-color 0.3s ease, background 0.3s ease;
 }
 
 .faq-item:hover,
@@ -883,9 +883,6 @@ p { margin: 0; }
   background: rgba(139, 92, 246, 0.07);
 }
 
-.faq-item.open {
-  box-shadow: 0 18px 44px rgba(124, 77, 255, 0.16);
-}
 
 .faq-item h3 { margin: 0; }
 
