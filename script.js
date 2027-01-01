@@ -87,33 +87,59 @@
     sections.forEach(function (item) { navObserver.observe(item.section); });
   }
 
-  /* ---------- FAQ accordion ---------- */
+  /* ---------- FAQ accordion ----------
+     Desktop (hover-capable): hovering an item opens its answer,
+     leaving closes it again unless it was pinned by a click.
+     Click / tap toggles and pins. Keyboard focus opens too. */
   var faqItems = document.querySelectorAll(".faq-item");
+  var hoverCapable = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+
+  function openFaq(item) {
+    faqItems.forEach(function (other) {
+      if (other !== item) closeFaq(other);
+    });
+    var answer = item.querySelector(".faq-answer");
+    item.classList.add("open");
+    answer.style.maxHeight = answer.scrollHeight + "px";
+    item.querySelector(".faq-question").setAttribute("aria-expanded", "true");
+  }
+
+  function closeFaq(item) {
+    item.classList.remove("open");
+    item.removeAttribute("data-pinned");
+    item.querySelector(".faq-answer").style.maxHeight = null;
+    item.querySelector(".faq-question").setAttribute("aria-expanded", "false");
+  }
 
   faqItems.forEach(function (item) {
     var button = item.querySelector(".faq-question");
-    var answer = item.querySelector(".faq-answer");
+
+    if (hoverCapable) {
+      item.addEventListener("mouseenter", function () { openFaq(item); });
+      item.addEventListener("mouseleave", function () {
+        if (!item.hasAttribute("data-pinned")) closeFaq(item);
+      });
+    }
 
     button.addEventListener("click", function () {
-      var isOpen = item.classList.contains("open");
-
-      // Close any other open item so only one answer shows at a time.
-      faqItems.forEach(function (other) {
-        if (other !== item && other.classList.contains("open")) {
-          other.classList.remove("open");
-          other.querySelector(".faq-answer").style.maxHeight = null;
-          other.querySelector(".faq-question").setAttribute("aria-expanded", "false");
-        }
-      });
-
-      if (isOpen) {
-        item.classList.remove("open");
-        answer.style.maxHeight = null;
-        button.setAttribute("aria-expanded", "false");
+      if (item.hasAttribute("data-pinned")) {
+        closeFaq(item);
+      } else if (item.classList.contains("open")) {
+        item.setAttribute("data-pinned", "true"); // pin the hover-opened answer
       } else {
-        item.classList.add("open");
+        openFaq(item);
+        item.setAttribute("data-pinned", "true");
+      }
+    });
+
+    button.addEventListener("focus", function () { openFaq(item); });
+  });
+
+  window.addEventListener("resize", function () {
+    faqItems.forEach(function (item) {
+      if (item.classList.contains("open")) {
+        var answer = item.querySelector(".faq-answer");
         answer.style.maxHeight = answer.scrollHeight + "px";
-        button.setAttribute("aria-expanded", "true");
       }
     });
   });
